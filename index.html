@@ -2,11 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/Smart-Resume-Builder/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>smart-resume-builder</title>
-    <script type="module" crossorigin src="/Smart-Resume-Builder/assets/index-wjnWsS7k.js"></script>
-    <link rel="stylesheet" crossorigin href="/Smart-Resume-Builder/assets/index-BwPlqWjt.css">
+    <title>ResumeCraft — Smart Resume Builder</title>
+    <meta
+      name="description"
+      content="A professional SaaS resume builder featuring four distinct templates, real-time click-to-edit preview, automatic saving, undo/redo history, and Light/Dark/System themes."
+    />
+    <meta property="og:title" content="ResumeCraft — Smart Resume Builder" />
+    <meta
+      property="og:description"
+      content="Build, customize, and export ATS-ready and designer resumes with live preview, autosave, and PDF/HTML export."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.webp">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('smart-resume-theme');
+          var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.dataset.themeMode = mode;
+        } catch (e) {
+          // Ignore storage read failure during pre-hydration theme check
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/ResumeCraft/assets/index-tAZ_wTrN.js"></script>
+    <link rel="stylesheet" crossorigin href="/ResumeCraft/assets/index-CRM7bjby.css">
   </head>
   <body>
     <div id="root"></div>
