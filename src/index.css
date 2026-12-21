@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --app-background: #f4f6f9;
+  --panel-background: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --canvas-backdrop: #e9edf3;
+}
+
+.dark {
+  color-scheme: dark;
+  --app-background: #090b10;
+  --panel-background: #11151d;
+  --surface-subtle: #161b26;
+  --surface-hover: #1e2533;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #232a38;
+  --border-strong: #334155;
+  --accent-color: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --canvas-backdrop: #0d1017;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body,
+  .font-ui {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--app-background);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1:not(.resume-paper *),
+  h2:not(.resume-paper *),
+  h3:not(.resume-paper *),
+  h4:not(.resume-paper *),
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Manrope', sans-serif;
+  }
+
+  .font-resume-serif {
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Resume Sheet Independence: Document paper always renders as clean white paper */
+.resume-paper {
+  background-color: #ffffff;
+  color: #111827;
+  color-scheme: light;
+}
+
+/* Smooth transitions within 200ms motion budget */
+.ui-transition {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-transition {
+    transition-duration: 0ms;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-paper,
+  .resume-paper * {
+    visibility: visible;
+  }
+  .resume-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
